@@ -1,4 +1,4 @@
-import { Github, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import Logo from "../ui/Logo";
 import { scrollToSection } from "../../utils/scrollToSection";
 
@@ -58,7 +58,7 @@ function Footer() {
                   href="#"
                   className="flex items-center gap-2 text-sm text-ink-secondary transition-colors hover:text-ink-primary"
                 >
-                  <Github className="h-4 w-4" aria-hidden="true" />
+                  
                   Project repository
                 </a>
               </li>

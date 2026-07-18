@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Video, VideoOff, AlertTriangle } from "lucide-react";
 import Button from "../ui/Button";
-
+import {
+  FilesetResolver,
+  HandLandmarker,
+} from "@mediapipe/tasks-vision";
 /**
  * Webcam panel — Phase 3: real camera access via getUserMedia.
  * The <video> element plays the live MediaStream directly (no canvas
@@ -10,6 +13,7 @@ import Button from "../ui/Button";
 function WebcamPanel() {
   const videoRef = useRef(null);
   const streamRef = useRef(null);
+  const handLandmarkerRef = useRef(null);
 
   const [isCameraOn, setIsCameraOn] = useState(false);
   const [isRequesting, setIsRequesting] = useState(false);
@@ -53,11 +57,32 @@ function WebcamPanel() {
       videoRef.current.srcObject = null;
     }
     setIsCameraOn(false);
+    
   }
+  async function loadHandLandmarker() {
+  const vision = await FilesetResolver.forVisionTasks(
+    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm"
+  );
+
+  handLandmarkerRef.current = await HandLandmarker.createFromOptions(
+    vision,
+    {
+      baseOptions: {
+        modelAssetPath:
+          "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+      },
+      runningMode: "VIDEO",
+      numHands: 2,
+    }
+  );
+
+  console.log("✅ MediaPipe Loaded");
+}
 
   // Release the camera if the user navigates away or the component
   // unmounts while the stream is still active.
   useEffect(() => {
+    loadHandLandmarker();
     return () => {
       if (streamRef.current) {
         streamRef.current.getTracks().forEach((track) => track.stop());
