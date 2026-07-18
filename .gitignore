@@ -1,0 +1,53 @@
+# =========================================================================
+# DeAIf — Root .gitignore
+# =========================================================================
+
+# --------------------------
+# Environment files (never commit real secrets)
+# --------------------------
+.env
+.env.local
+.env.*.local
+
+# --------------------------
+# Frontend (Node / Vite)
+# --------------------------
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/npm-debug.log*
+frontend/.DS_Store
+
+# --------------------------
+# Backend (Python / FastAPI)
+# --------------------------
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.pyc
+backend/.pytest_cache/
+backend/.mypy_cache/
+
+# --------------------------
+# ML training (datasets & trained models can be large — do not commit)
+# --------------------------
+ml_training/data/raw/*
+!ml_training/data/raw/.gitkeep
+ml_training/data/processed/*
+!ml_training/data/processed/.gitkeep
+ml_training/saved_models/*
+!ml_training/saved_models/.gitkeep
+ml_training/notebooks/.ipynb_checkpoints/
+
+# --------------------------
+# OS / Editor
+# --------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --------------------------
+# Docker
+# --------------------------
+*.pid

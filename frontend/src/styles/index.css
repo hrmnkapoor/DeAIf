@@ -1,0 +1,21 @@
+/* Tailwind's base/components/utilities layers.
+   Custom global styles (fonts, resets) can be added below the
+   directives as the UI is built out in later phases. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-base;
+  }
+
+  body {
+    @apply bg-base text-ink-primary font-body antialiased;
+  }
+
+  #root {
+    @apply min-h-screen bg-base;
+  }
+}

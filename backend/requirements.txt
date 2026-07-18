@@ -1,0 +1,14 @@
+# =========================================================================
+# DeAIf Backend — Python Dependencies
+# Phase 0: only what's needed to run a basic FastAPI server.
+# ML libraries (torch, mediapipe, etc.) and DB libraries (sqlalchemy,
+# psycopg2, etc.) will be added in later phases when those features
+# are actually implemented — keeping this file minimal for now avoids
+# installing unused, heavy packages during scaffolding.
+# =========================================================================
+
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+pydantic==2.7.4
+pydantic-settings==2.3.4
+python-dotenv==1.0.1

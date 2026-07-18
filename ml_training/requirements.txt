@@ -1,0 +1,17 @@
+# =========================================================================
+# DeAIf ML Training — Python Dependencies
+# These are heavier ML/data-science libraries used only for training,
+# kept separate from backend/requirements.txt so the production
+# backend never needs to install training-only tools.
+#
+# Not installed yet — added here as a placeholder for Phase 1-2, when
+# the training pipeline is actually implemented.
+# =========================================================================
+
+# mediapipe
+# torch
+# numpy
+# pandas
+# scikit-learn
+# matplotlib
+# jupyter

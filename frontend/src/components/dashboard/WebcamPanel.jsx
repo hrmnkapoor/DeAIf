@@ -1,0 +1,153 @@
+import { useEffect, useRef, useState } from "react";
+import { Video, VideoOff, AlertTriangle } from "lucide-react";
+import Button from "../ui/Button";
+
+/**
+ * Webcam panel — Phase 3: real camera access via getUserMedia.
+ * The <video> element plays the live MediaStream directly (no canvas
+ * needed yet since no frame processing happens in this phase).
+ */
+function WebcamPanel() {
+  const videoRef = useRef(null);
+  const streamRef = useRef(null);
+
+  const [isCameraOn, setIsCameraOn] = useState(false);
+  const [isRequesting, setIsRequesting] = useState(false);
+  const [error, setError] = useState(null);
+
+  async function startCamera() {
+    setError(null);
+    setIsRequesting(true);
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: true,
+        audio: false,
+      });
+
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+      setIsCameraOn(true);
+    } catch (err) {
+      // Covers permission denial (NotAllowedError), no camera found
+      // (NotFoundError), camera already in use (NotReadableError), etc.
+      setError(
+        err.name === "NotAllowedError"
+          ? "Camera access was denied. Please allow camera permission in your browser settings and try again."
+          : "Could not access the camera. Make sure it isn't in use by another app."
+      );
+      setIsCameraOn(false);
+    } finally {
+      setIsRequesting(false);
+    }
+  }
+
+  function stopCamera() {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    setIsCameraOn(false);
+  }
+
+  // Release the camera if the user navigates away or the component
+  // unmounts while the stream is still active.
+  useEffect(() => {
+    return () => {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
+      }
+    };
+  }, []);
+
+  return (
+    <div className="flex h-full flex-col rounded-2xl border border-base-border bg-base-surface p-5">
+      {/* Status indicator */}
+      <div className="mb-4 flex items-center justify-between">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
+          Webcam Input
+        </p>
+        <div className="flex items-center gap-2">
+          <span
+            className={`h-2 w-2 rounded-full ${
+              isCameraOn ? "bg-voice animate-pulse" : "bg-ink-muted"
+            }`}
+            aria-hidden="true"
+          />
+          <span className="text-xs text-ink-secondary">
+            {isCameraOn ? "Camera On" : "Camera Off"}
+          </span>
+        </div>
+      </div>
+
+      {/* Video area */}
+      <div className="relative flex flex-1 min-h-[320px] items-center justify-center overflow-hidden rounded-xl border border-dashed border-base-border bg-base">
+        {/* The <video> element stays mounted so videoRef is always
+            available to startCamera(); it's just visually hidden
+            (opacity-0) until a stream is attached. */}
+        <video
+          ref={videoRef}
+          autoPlay
+          playsInline
+          muted
+          className={`h-full w-full object-cover ${isCameraOn ? "opacity-100" : "absolute opacity-0"}`}
+        />
+
+        {!isCameraOn && (
+          <div className="flex flex-col items-center gap-3 px-6 text-center">
+            {error ? (
+              <>
+                <AlertTriangle
+                  className="h-10 w-10 text-red-400"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <p className="max-w-xs text-sm text-red-400">{error}</p>
+              </>
+            ) : (
+              <>
+                <VideoOff
+                  className="h-10 w-10 text-ink-muted"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <p className="text-sm text-ink-secondary">
+                  {isRequesting
+                    ? "Requesting camera access…"
+                    : "Start the camera to begin a translation session."}
+                </p>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Controls */}
+      <div className="mt-5 flex gap-3">
+        <Button
+          variant="primary"
+          className="flex-1"
+          onClick={startCamera}
+          disabled={isCameraOn || isRequesting}
+        >
+          Start Camera
+        </Button>
+        <Button
+          variant="secondary"
+          className="flex-1"
+          onClick={stopCamera}
+          disabled={!isCameraOn}
+        >
+          Stop Camera
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export default WebcamPanel;
