@@ -106,6 +106,15 @@ function detectHands() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   if (results.landmarks.length > 0) {
+    const hand = results.landmarks[0];
+    const indexOpen = hand[8].y < hand[6].y;
+    console.log(
+  "Tip:", hand[8].y.toFixed(3),
+  "PIP:", hand[6].y.toFixed(3)
+);
+    console.log(
+  indexOpen ? "☝️ Index Open" : "✊ Index Closed"
+);
     for (const landmarks of results.landmarks) {
       for (const point of landmarks) {
         ctx.beginPath();
