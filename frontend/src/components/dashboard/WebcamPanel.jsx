@@ -34,6 +34,7 @@ function WebcamPanel() {
         videoRef.current.srcObject = stream;
       }
       setIsCameraOn(true);
+      requestAnimationFrame(detectHands);
     } catch (err) {
       // Covers permission denial (NotAllowedError), no camera found
       // (NotFoundError), camera already in use (NotReadableError), etc.
@@ -78,7 +79,27 @@ function WebcamPanel() {
 
   console.log("✅ MediaPipe Loaded");
 }
+function detectHands() {
+  if (
+    !handLandmarkerRef.current ||
+    !videoRef.current ||
+    videoRef.current.readyState < 2
+  ) {
+    requestAnimationFrame(detectHands);
+    return;
+  }
 
+  const results = handLandmarkerRef.current.detectForVideo(
+    videoRef.current,
+    performance.now()
+  );
+
+  if (results.landmarks.length > 0) {
+    console.log(results.landmarks);
+  }
+
+  requestAnimationFrame(detectHands);
+}
   // Release the camera if the user navigates away or the component
   // unmounts while the stream is still active.
   useEffect(() => {
