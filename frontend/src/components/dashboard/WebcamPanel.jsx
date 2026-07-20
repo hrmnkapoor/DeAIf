@@ -14,6 +14,7 @@ function WebcamPanel() {
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const handLandmarkerRef = useRef(null);
+  const canvasRef = useRef(null);
 
   const [isCameraOn, setIsCameraOn] = useState(false);
   const [isRequesting, setIsRequesting] = useState(false);
@@ -83,19 +84,42 @@ function detectHands() {
   if (
     !handLandmarkerRef.current ||
     !videoRef.current ||
+    !canvasRef.current ||
     videoRef.current.readyState < 2
   ) {
     requestAnimationFrame(detectHands);
     return;
   }
 
+  const video = videoRef.current;
+  const canvas = canvasRef.current;
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+
   const results = handLandmarkerRef.current.detectForVideo(
-    videoRef.current,
+    video,
     performance.now()
   );
 
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
   if (results.landmarks.length > 0) {
-    console.log(results.landmarks);
+    for (const landmarks of results.landmarks) {
+      for (const point of landmarks) {
+        ctx.beginPath();
+        ctx.arc(
+          point.x * canvas.width,
+          point.y * canvas.height,
+          5,
+          0,
+          2 * Math.PI
+        );
+        ctx.fillStyle = "#00FF88";
+        ctx.fill();
+      }
+    }
   }
 
   requestAnimationFrame(detectHands);
@@ -143,6 +167,10 @@ function detectHands() {
           muted
           className={`h-full w-full object-cover ${isCameraOn ? "opacity-100" : "absolute opacity-0"}`}
         />
+        <canvas
+  ref={canvasRef}
+  className="absolute inset-0 h-full w-full"
+/>
 
         {!isCameraOn && (
           <div className="flex flex-col items-center gap-3 px-6 text-center">
