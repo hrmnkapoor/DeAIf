@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import Button from "../ui/Button";
 import Waveform from "./Waveform";
 import { scrollToSection } from "../../utils/scrollToSection";
+import { useNavigate } from "react-router-dom";
 
 // Shared, subtle fade-up used across the hero's staggered elements.
 const fadeUp = {
@@ -15,6 +16,7 @@ const fadeUp = {
 };
 
 function Hero() {
+  const navigate = useNavigate();
   return (
     <section
       id="hero"
@@ -69,10 +71,10 @@ function Hero() {
         custom={0.34}
         className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
       >
-        <Button variant="primary" onClick={() => scrollToSection("features")}>
-          Start Translating
-          <ArrowRight className="h-4 w-4" />
-        </Button>
+        <Button variant="primary" onClick={() => navigate("/translate")}>
+  Start Translating
+  <ArrowRight className="h-4 w-4" />
+</Button>
         <Button variant="secondary" onClick={() => scrollToSection("how-it-works")}>
           Learn More
         </Button>
