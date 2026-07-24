@@ -31,6 +31,27 @@ function DatasetCollector({ currentLandmarks }) {
 
   console.log("Sample Captured:", sample);
 }
+function handleDownloadDataset() {
+  if (samples.length === 0) {
+    alert("No samples to download!");
+    return;
+  }
+
+  const blob = new Blob(
+    [JSON.stringify(samples, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "dataset.json";
+
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
   return (
     <div className="rounded-2xl border border-base-border bg-base-surface p-5">
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
@@ -70,11 +91,23 @@ function DatasetCollector({ currentLandmarks }) {
       </div>
 
       {/* Capture action */}
-      <div className="mt-5">
-        <Button variant="primary" className="w-full" onClick={handleCaptureSample}>
-          Capture Sample
-        </Button>
-      </div>
+      <div className="mt-5 flex gap-3">
+  <Button
+    variant="primary"
+    className="flex-1"
+    onClick={handleCaptureSample}
+  >
+    Capture Sample
+  </Button>
+
+  <Button
+    variant="secondary"
+    className="flex-1"
+    onClick={handleDownloadDataset}
+  >
+    Download JSON
+  </Button>
+</div>
     </div>
   );
 }
