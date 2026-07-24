@@ -46,11 +46,11 @@ function Footer() {
             <ul className="mt-4 space-y-3">
               <li>
                 <a
-                  href="mailto:hello@deaif.app"
+                  href="mailto:deaifsupport@gmail.com"
                   className="flex items-center gap-2 text-sm text-ink-secondary transition-colors hover:text-ink-primary"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
-                  hello@deaif.app
+                  deaifsupport@gmail.com
                 </a>
               </li>
               <li>

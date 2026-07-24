@@ -1,3 +1,4 @@
+import DatasetCollector from "../components/dashboard/DatasetCollector";
 import { Volume2, RotateCcw } from "lucide-react";
 import DashboardHeader from "../components/layout/DashboardHeader";
 import Button from "../components/ui/Button";
@@ -6,6 +7,7 @@ import LivePredictionCard from "../components/dashboard/LivePredictionCard";
 import LiveSentenceCard from "../components/dashboard/LiveSentenceCard";
 import ConfidenceMeter from "../components/dashboard/ConfidenceMeter";
 import RecentPredictions from "../components/dashboard/RecentPredictions";
+import { useState } from "react";
 
 /**
  * The DeAIf translation dashboard (Phase 2).
@@ -14,6 +16,7 @@ import RecentPredictions from "../components/dashboard/RecentPredictions";
  * and actions on the right, recent predictions history along the bottom.
  */
 function Translate() {
+  const [currentLandmarks, setCurrentLandmarks] = useState(null);
   return (
     <div className="min-h-screen bg-base">
       <DashboardHeader />
@@ -31,7 +34,7 @@ function Translate() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
           {/* Left side: webcam */}
           <div className="lg:col-span-3">
-            <WebcamPanel />
+            <WebcamPanel onLandmarksDetected={setCurrentLandmarks} />
           </div>
 
           {/* Right side: live results + actions */}
@@ -53,10 +56,11 @@ function Translate() {
           </div>
         </div>
 
-        {/* Bottom: recent predictions */}
-        <div className="mt-6">
-          <RecentPredictions />
-        </div>
+        {/* Bottom */}
+<div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+  <RecentPredictions />
+  <DatasetCollector currentLandmarks={currentLandmarks} />
+</div>
       </main>
     </div>
   );

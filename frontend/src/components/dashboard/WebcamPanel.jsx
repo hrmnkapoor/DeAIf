@@ -10,7 +10,7 @@ import {
  * The <video> element plays the live MediaStream directly (no canvas
  * needed yet since no frame processing happens in this phase).
  */
-function WebcamPanel() {
+function WebcamPanel({ onLandmarksDetected }) {
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const handLandmarkerRef = useRef(null);
@@ -107,6 +107,9 @@ function detectHands() {
 
   if (results.landmarks.length > 0) {
     const hand = results.landmarks[0];
+    if (onLandmarksDetected) {
+  onLandmarksDetected(hand);
+}
     const indexOpen = hand[8].y < hand[6].y;
     console.log(
   "Tip:", hand[8].y.toFixed(3),
